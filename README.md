@@ -3,7 +3,7 @@
 [![License](https://img.shields.io/github/license/UKPLab/ukp-project-template)](https://opensource.org/licenses/Apache-2.0)
 [![Python Versions](https://img.shields.io/badge/Python-3.9-blue.svg?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 
-This repository contains the code and data for the arXiv preprint "NewsRECON: News article REtrieval for image CONtextualization". The code is released under an **Apache 2.0** license.
+This repository contains the code and data for the EMNLP 2026 Findings paper "NewsRECON: News article REtrieval for image CONtextualization". The code is released under an **Apache 2.0** license.
 
 This code should only be used for **academic non-commercial research purposes**.
 
