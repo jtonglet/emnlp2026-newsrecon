@@ -40,17 +40,21 @@ def build_articles_and_maps(dataset="tara"):
     qwen_class_dir = "data/qwen2.5_article_class"
     caption_paths = ["data/qwen2.5_caption_gt", "data/qwen2.5_caption"]
     for f in sorted(os.listdir(processed_articles_dir)):
+        if 'guardian' in f:
+            continue
         if dataset=='tara':
-            #Only remove 2022, 2023, and Guardian part 2 if it is TARA
-            if ('2022' in f) or ('2023' in f) or ('guardian_part2' in f) :
+            #Only remove 2022, 2023 if it is TARA
+            if ('2022' in f) or ('2023' in f) :
                 continue
         if f.endswith(".json"):
             articles += load_json(os.path.join(processed_articles_dir, f))
     # qwen2.5 category 1 filter
     qwen_class = []
     for f in sorted(os.listdir(qwen_class_dir)):
+        if 'guardian' in f:
+            continue
         if dataset=='tara':
-            if ('2022' in f) or ('2023' in f) or ('guardian_part2' in f):
+            if ('2022' in f) or ('2023' in f):
                 continue
         if f.endswith(".json"):
             qwen_class += load_json(os.path.join(qwen_class_dir, f))

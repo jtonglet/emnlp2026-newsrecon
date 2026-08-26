@@ -3,6 +3,7 @@ boto3
 botocore
 haversine
 ImageHash
+matplotlib
 numpy
 pandas
 pillow

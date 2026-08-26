@@ -71,20 +71,22 @@ def loader_qwen25vl(model_path):
 
 def load_model(model, use_vllm=False):
     paths = {
-    'internvl3/1B/':'models--opengvlab--InternVL3/1B/',
-    'internvl3/2B/':'models--opengvlab--InternVL3/2B/',
-    'internvl3/8B/':'models--opengvlab--InternVL3/8B/',
-    'internvl3/14B/':'models--opengvlab--InternVL3/14B/',
-    'internvl3/38B/':'models--opengvlab--InternVL3/38B/',
-    'internvl3/78B/':'models--opengvlab--InternVL3/78B/',
-    'qwen2.5/7B/': 'models--Qwen2.5-7B-Instruct/' ,
-    'qwen2.5vl/3B/': 'Qwen2.5-VL-3B-Instruct/',
-    'qwen2.5vl/7B/': 'Qwen2.5-VL-7B-Instruct/',
-    'qwen2.5vl/32B/': 'Qwen2.5-VL-32B-Instruct/',
-    'qwen2.5vl/72B/': 'Qwen2.5-VL-72B-Instruct/',
+    'internvl3/1B/':'OpenGVLab/InternVL3-1B',
+    'internvl3/8B/':'OpenGVLab/InternVL3-8B',
+    'internvl3/38B/':'OpenGVLab/InternVL3-38B',
+    'internvl3/78B/':'OpenGVLab/InternVL3-78B',
+    'internvl3.5/8B/':'OpenGVLab/InternVL3_5-8B',
+    'qwen2.5/7B/': 'Qwen/Qwen2.5-7B-Instruct' ,
+    'qwen2.5vl/3B/': 'Qwen/Qwen2.5-VL-3B-Instruct',
+    'qwen2.5vl/7B/': 'Qwen/Qwen2.5-VL-7B-Instruct',
+    'qwen2.5vl/32B/': 'Qwen/Qwen2.5-VL-32B-Instruct',
+    'qwen2.5vl/72B/': 'Qwen/Qwen2.5-VL-72B-Instruct',
+    'qwen3.5/9B/': 'Qwen/Qwen3.5-9B',
+    'molmo2/8B/': 'allenai/Molmo2-8B'
         }
     
-    loader_map = {'internvl3': loader_internvl3, 'qwen2.5': loader_llm_default, 'qwen2.5vl':loader_qwen25vl}
+    loader_map = {'internvl3': loader_internvl3, 'qwen2.5': loader_llm_default, 'qwen2.5vl':loader_qwen25vl,                    
+                   'qwen3.5': loader_vllm, 'internvl3.5':loader_internvl3, 'molmo2':loader_vllm}
     if use_vllm:
         model, tokenizer = loader_vllm(paths[model])
     else:

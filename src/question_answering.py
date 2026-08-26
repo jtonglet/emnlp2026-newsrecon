@@ -122,7 +122,7 @@ if __name__=='__main__':
                 correct_answer = None if correct_answer=='not enough information' else correct_answer
                 correct_answer_set = correct_answer.split(', ') if correct_answer else None
             if correct_answer: 
-                #skip instances without correct answer
+                #skip instances without a ground truth correct answer
                 if args.evidence_file!='':
                         arts = [ e for e in articles if e['image_path']==im_path] if articles!=[] else []
                     
@@ -169,11 +169,3 @@ if __name__=='__main__':
             output_path = f'results/{"-".join(template.split("/"))}/{subdir}/{args.dataset}_test_predictions_{question}.json'
         with open(output_path, 'w', encoding='utf-8') as f:
             json.dump(model_answers, f, indent=4)
-
-
-
-
-
-
-
-

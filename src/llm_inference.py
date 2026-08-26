@@ -51,6 +51,61 @@ def generate_answer_vllm(image_paths, prompts, tokenizer, model, max_tokens=200)
     return responses, 0
 
 
+def generate_answer_multimodal_llm(image_path, prompt, tokenizer, model, max_tokens=200):
+    from vllm import SamplingParams
+    from PIL import Image
+
+
+    sampling_params = SamplingParams(
+        temperature=0.0,
+        top_p=1.0,
+        max_tokens=max_tokens,
+    )
+
+    image = Image.open(image_path).convert("RGB")
+
+    messages = [
+        {
+            "role": "user",
+            "content": [
+                {"type": "image", "image": image},
+                {"type": "text", "text": prompt},
+            ],
+        },
+    ]
+
+    # Use the processor's chat template so the vision placeholder tokens are inserted.
+    text = tokenizer.apply_chat_template(
+        messages,
+        tokenize=False,
+        add_generation_prompt=True,
+        # Set to False if you want to skip the <think>...</think> preamble.
+        enable_thinking=False,
+    )
+
+    llm_inputs = {
+        "prompt": text,
+        "multi_modal_data": {"image": image},
+    }
+
+    outputs = model.generate([llm_inputs], sampling_params)[0]
+    response = outputs.outputs[0].text
+    return response, 0
+
+
+def generate_answer_internvl_vllm(image_path, prompt, tokenizer, model, max_tokens=200):
+    from vllm import SamplingParams
+    from PIL import Image
+    sampling_params = SamplingParams(temperature=0.0, top_p=1.0, max_tokens=max_tokens)
+    image = Image.open(image_path).convert("RGB")
+    messages = [{"role": "user", "content": f"<image>\n{prompt}"}]
+    text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    outputs = model.generate(
+        [{"prompt": text, "multi_modal_data": {"image": image}}], sampling_params
+    )
+    return outputs[0].outputs[0].text, 0
+
+
 def generate_answer_qwen25vl(image_path, prompt, tokenizer,  model, max_tokens=200):
     if image_path:
         image = Image.open(image_path)
@@ -72,11 +127,25 @@ def generate_answer(image, prompt, tokenizer, model, template, max_tokens=200, u
     
     prompt_map = {'internvl3':generate_answer_internvl3,
                    'qwen2.5': generate_answer_llm,
-                   'qwen2.5vl': generate_answer_qwen25vl
+                   'qwen2.5vl': generate_answer_qwen25vl,
+                   'qwen3.5': generate_answer_multimodal_llm,
+                   'internvl3.5': generate_answer_internvl3,
+                   'molmo2': generate_answer_multimodal_llm
 
                   }
     if use_vllm:
-        answer = generate_answer_vllm(image, prompt, tokenizer, model, max_tokens)
+
+        fam = template.split('/')[0]
+        if fam in ('internvl3', 'internvl3.5'):
+            vllm_gen = generate_answer_internvl_vllm
+        elif fam == 'qwen2.5':
+            vllm_gen = generate_answer_llm
+        else:
+            vllm_gen = generate_answer_multimodal_llm
+        if type(image) == list:
+            answer = [vllm_gen(image[i], prompt[i], tokenizer, model, max_tokens) for i in range(len(image))]
+        else:
+            answer = vllm_gen(image, prompt, tokenizer, model, max_tokens)
     else:
         if type(image)==list:
             answer = []
