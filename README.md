@@ -3,7 +3,7 @@
 [![License](https://img.shields.io/github/license/UKPLab/ukp-project-template)](https://opensource.org/licenses/Apache-2.0)
 [![Python Versions](https://img.shields.io/badge/Python-3.9-blue.svg?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 
-This repository contains the code and data for the EMNLP 2026 Findings paper "NewsRECON: News article REtrieval for image CONtextualization". The code is released under an **Apache 2.0** license.
+This repository contains the code and data for the EMNLP 2026 Findings paper ["NewsRECON: News article REtrieval for image CONtextualization"](https://aclanthology.org/2026.findings-emnlp.542/). The code is released under an **Apache 2.0** license.
 
 This code should only be used for **academic non-commercial research purposes**.
 
@@ -149,13 +149,25 @@ evaluate(your_results_file, dataset="tara", split="test", task="location", ks=5,
 If you find this work relevant to your research or use this code in your work, please cite our paper as follows:
 
 ```bibtex 
-@article{tonglet2026newsrecon,
-  title={NewsRECON: News article REtrieval for image CONtextualization},
-  author={Tonglet, Jonathan and Gurevych, Iryna and Tuytelaars, Tinne and Moens, Marie-Francine},
-  journal={arXiv preprint arXiv:2601.14121},
-  year={2026},
-  url={https://arxiv.org/abs/2601.14121},
-  doi={10.48550/arXiv.2601.14121}
+@inproceedings{tonglet-etal-2026-newsrecon,
+    title = "{N}ews{RECON}: News article {RE}trieval for image {CON}textualization",
+    author = "Tonglet, Jonathan  and
+      Gurevych, Iryna  and
+      Tuytelaars, Tinne  and
+      Moens, Marie-Francine",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Jessy  and
+      Elliott, Desmond",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2026",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.findings-emnlp.542/",
+    doi = "10.18653/2026.findings-emnlp.542",
+    pages = "11410--11428",
+    ISBN = "979-8-89176-462-0"
 }
 ```
 
